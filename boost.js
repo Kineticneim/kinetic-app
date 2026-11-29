@@ -13,7 +13,7 @@ let boostState = {
 };
 
 function renderBetBar(onChangeFn) {
-  const presets =;
+  const presets = new Array(50000, 250000, 1000000, 5000000);
   return `
     <div style="background:#161822;border:1px solid #262938;border-radius:14px;padding:10px;margin-bottom:12px">
       <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:8px">
@@ -31,7 +31,7 @@ function renderBetBar(onChangeFn) {
 // 1. КНБ 1x1 СО СТРИКОМ x2 / x4 / x8
 function openKNB() {
   vib('medium');
-  const mults =;
+  const mults = new Array(1, 2, 4, 8);
   const curMult = mults[Math.min(boostState.knbStreak, 3)];
   document.getElementById('app').innerHTML = `
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
@@ -296,7 +296,7 @@ const bjScore = arr => {
   while (s > 21 && aces--) s -= 10;
   return s;
 };
-const drawCard21 = () => [, 10, 10, 10, 11][Math.floor(Math.random() * 13)];
+const drawCard21 = () => new Array(2, 3, 4, 5, 6, 7, 8, 9, 10, 10, 10, 10, 11)[Math.floor(Math.random() * 13)];
 
 function openBlackjack() {
   vib('medium');
