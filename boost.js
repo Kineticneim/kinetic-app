@@ -364,9 +364,8 @@ function standBJ() {
 let durak = { active: false, pHand: [], bHand: [], trump: '♠️' };
 function openDurak() {
   vib('medium');
-  const suits = ['♠️', '♣️', '♥️', '♦️'], ranks = ['6', '7', '8', '9', '10', 'В', 'Д', 'К', 'Т'];
+  const suits = new Array('♠️', '♥️', '♦️', '♣️'), ranks = new Array('6', '7', '8', '9', '10', 'В', 'Д', 'К', 'Т');
   const mkCard = () => ({ r: ranks[Math.floor(Math.random() * 9)], s: suits[Math.floor(Math.random() * 4)], v: Math.floor(Math.random() * 9) });
-
   if (!durak.active) {
     document.getElementById('app').innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
