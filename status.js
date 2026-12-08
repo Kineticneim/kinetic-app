@@ -90,8 +90,8 @@ const rarities = new Array(
 let statusState = {
   luck5x: false,
   spinning: false,
-  saved: [], // до 1000 слотов
-  safe: []   // до 50 слотов
+    saved: (JSON.parse(localStorage.getItem('k_inv') || '{}')).saved || [],
+  safe: (JSON.parse(localStorage.getItem('k_inv') || '{}')).safe || []
 };
 
 function fmtPrice(val) {
