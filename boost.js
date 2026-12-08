@@ -161,11 +161,11 @@ function clickMine(idx) {
 }
 
 function rescueMine(idx) {
-  boostState.minesGrid[idx].bomb = false;
-  boostState.minesActive = true;
+  st.rub += boostState.bet;
+  updBal();
   boostState.minesSavedOnce = true;
   openMines();
-  toast('Бомба обезврежена! Продолжаем игру.');
+  toast('Бомба обезврежена! Ставка возвращена.');
 }
 
 // 3. РУЛЕТКА / РЕВОЛЬВЕР (БАРАБАН 6 ЯЧЕЕК, 1-3 ЗАРЯДА)
