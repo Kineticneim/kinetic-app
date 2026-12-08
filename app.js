@@ -7,11 +7,20 @@ const uAva = u?.photo_url || 'https://dicebear.com';
 document.getElementById('uname').textContent = uName;
 document.getElementById('ava').src = uAva;
 
-let st = {
+let st = JSON.parse(localStorage.getItem('k_st') || 'null') || {
   m: 'k', t: 'mental', rub: 500000, spk: 250, cur: 'RUB', adsLeft: 7,
-  car: 0, low: false, tbl: 0, extraSlots: false, cardsPub: true, diceHist: []
+  car: 0, low: false, tbl: 0, extraSlots: false, cardsPub: true, diceHist: [],
+  equippedCar: null, equippedPlate: null, equippedWatch: null,
+  equippedCard: null, equippedSim: null, equippedAura: null, equippedHouse: null
 };
-
+function saveAll() {
+  try {
+    localStorage.setItem('k_st', JSON.stringify(st));
+    if (typeof statusState !== 'undefined') {
+      localStorage.setItem('k_inv', JSON.stringify({ saved: statusState.saved, safe: statusState.safe }));
+    }
+  } catch (e) {}
+}
 const cars = [
   { hex: '#11131A', name: 'Чёрный матовый' },
   { hex: 'linear-gradient(135deg,#7C3AED,#3B82F6)', name: 'Неон градиент' },
@@ -112,6 +121,7 @@ function closeModal() { document.getElementById('modal-bg').classList.remove('op
 document.getElementById('modal-bg').onclick = e => { if (e.target.id === 'modal-bg') closeModal(); };
 
 function updBal() {
+  saveAll();
   document.getElementById('bval').textContent = st.m === 'l'
     ? st.spk + ' SPARK ⚡'
     : (st.cur === 'RUB' ? st.rub.toLocaleString('ru-RU') + ' ₽' : '$' + (st.rub / 100).toLocaleString('en-US'));
