@@ -3,18 +3,19 @@ const SB_KEY = 'sb_publishable_Kh9L_wrnaWe818Xtoh_Riw_Kh4-VcO_';
 const uid = u?.id || 999000111;
 
 async function sbReq(path, method = 'GET', body = null) {
-  const h = {
-    'apikey': SB_KEY,
-    async function sbReq(path, method = 'GET', body = null) {
-  const h = {
-    'apikey': SB_KEY,
-    'Content-Type': 'application/json',
-    'Prefer': 'return=representation'
-  };
-    'Content-Type': 'application/json',
-    'Prefer': 'return=representation'
-  };
-  const opt = { method, headers: h };
+  try {
+    const h = { 'apikey': SB_KEY, 'Content-Type': 'application/json', 'Prefer': 'return=representation' };
+    const opt = { method, headers: h };
+    if (body) opt.body = JSON.stringify(body);
+    const res = await fetch(SB_URL + '/rest/v1/' + path, opt);
+    return res.ok ? await res.json() : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+
+const opt = { method, headers: h };
   if (body) opt.body = JSON.stringify(body);
   const res = await fetch(SB_URL + '/rest/v1/' + path, opt);
   return res.ok ? await res.json() : null;
