@@ -5,7 +5,12 @@ const uid = u?.id || 999000111;
 async function sbReq(path, method = 'GET', body = null) {
   const h = {
     'apikey': SB_KEY,
-    'Authorization': 'Bearer ' + SB_KEY,
+    async function sbReq(path, method = 'GET', body = null) {
+  const h = {
+    'apikey': SB_KEY,
+    'Content-Type': 'application/json',
+    'Prefer': 'return=representation'
+  };
     'Content-Type': 'application/json',
     'Prefer': 'return=representation'
   };
