@@ -14,13 +14,6 @@ async function sbReq(path, method = 'GET', body = null) {
   }
 }
 
-
-const opt = { method, headers: h };
-  if (body) opt.body = JSON.stringify(body);
-  const res = await fetch(SB_URL + '/rest/v1/' + path, opt);
-  return res.ok ? await res.json() : null;
-}
-
 let cloudTimer = null;
 function syncCloud() {
   clearTimeout(cloudTimer);
