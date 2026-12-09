@@ -1,10 +1,8 @@
-const GROQ_KEY = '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';
-
 async function askAI(prompt, sys = 'Ты дерзкий, точный ИИ-аналитик приложения KINETIC. Отвечай кратко, по делу, без воды, на русском языке.') {
   try {
-    const res = await fetch('https://groq.com', {
+    const res = await fetch('/api/ai', {
       method: 'POST',
-      headers: { 'Authorization': 'Bearer ' + GROQ_KEY, 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         model: 'llama-3.3-70b-versatile',
         messages: [{ role: 'system', content: sys }, { role: 'user', content: prompt }],
@@ -13,9 +11,9 @@ async function askAI(prompt, sys = 'Ты дерзкий, точный ИИ-ан�
       })
     });
     const d = await res.json();
-    return d?.choices?.[0]?.message?.content || 'Не удалось получить ответ от ИИ. Попробуй ещё раз.';
+    return d?.choices?.[0]?.message?.content || 'ИИ временно перегружен. Попробуй ещё раз.';
   } catch (e) {
-    return 'Ошибка сети при обращении к ИИ. Проверь интернет.';
+    return 'Ошибка сети. Попробуй ещё раз через 5 секунд.';
   }
 }
 
@@ -273,9 +271,9 @@ async function handleNeuroPhoto(input) {
   const reader = new FileReader();
   reader.onload = async () => {
     try {
-      const res = await fetch('https://groq.com', {
+      const res = await fetch('/api/ai', {
         method: 'POST',
-        headers: { 'Authorization': 'Bearer ' + GROQ_KEY, 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           model: 'llama-3.2-11b-vision-preview',
           messages: [{ role: 'user', content: [{ type: 'text', text: 'Реши задачу или объясни что на фото на русском языке, кратко и по шагам.' }, { type: 'image_url', image_url: { url: reader.result } }] }],
